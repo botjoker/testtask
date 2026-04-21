@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, sans-serif; padding: 40px; color: #1a1a1a; }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    .subtitle { color: #666; font-size: 13px; margin-bottom: 32px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th { background: #1a1a1a; color: #fff; padding: 10px 12px; text-align: left; }
+    td { padding: 9px 12px; border-bottom: 1px solid #eee; }
+    tr:nth-child(even) td { background: #f9f9f9; }
+    .type { display: inline-block; padding: 2px 8px; border-radius: 12px;
+            background: #e8f4fd; color: #0969da; font-size: 11px; }
+    .footer { margin-top: 24px; font-size: 11px; color: #999; text-align: right; }
+  </style>
+</head>
+<body>
+  <h1>GitHub Public Activity</h1>
+  <p class="subtitle">Generated: <script>document.write(new Date().toLocaleString())</script></p>
+  <table>
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Actor</th>
+        <th>Repository</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <p class="footer">Source: api.github.com/events</p>
+  <script>
+    const data = __DATA__;
+    const tbody = document.getElementById('tbody');
+    data.forEach(ev => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><span class="type">${ev.type || '—'}</span></td>
+        <td>${ev.actor?.login || '—'}</td>
+        <td>${ev.repo?.name || '—'}</td>
+        <td>${ev.created_at ? new Date(ev.created_at).toLocaleDateString() : '—'}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  </script>
+</body>
+</html>
